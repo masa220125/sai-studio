@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>裁 — SAI | 比較・まとめシート設計室</title>
+  <meta name="description" content="商品・ホテル・サービスプランの違いや評価ポイント・結論を1枚の和モダン比較シートへ即組版。登録不要・ブラウザ完結のデジタル文具。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+      background-color: #f3f2ee;
+      color: #1c1d1f;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .studio-desk {
+      background-color: #eceae4;
+      background-image:
+        linear-gradient(to right, rgba(28, 29, 31, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 29, 31, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(28, 29, 31, 0.16);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(28, 29, 31, 0.28);
+    }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: #d8d5cc;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #1c1d1f;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-[#1c1d1f] selection:bg-[#1c1d1f] selection:text-white">
+  <!-- Top Studio Header -->
+  <header class="sticky top-0 z-30 bg-[#f7f6f2]/95 backdrop-blur border-b border-[#dcd9d0]">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Identity (ポータルサイトへ戻る導線付き) -->
+      <a href="https://creativela-portal.creativela.workers.dev/" title="CreativeLA トップへ戻る" class="flex items-center gap-2.5 min-w-0 group">
+        <div class="w-8 h-8 rounded-lg bg-[#1c1d1f] group-hover:bg-[#2c635c] text-[#f7f6f2] flex items-center justify-center font-serif font-bold text-base shrink-0 select-none transition">
+          裁
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-semibold text-sm sm:text-base tracking-wide text-[#1c1d1f] whitespace-nowrap">
+              裁 — SAI
+            </span>
+            <span class="hidden md:inline-block text-[11px] text-[#6a6861] tracking-wider uppercase font-mono">
+              COMPARISON &amp; SUMMARY SHEET STUDIO
+            </span>
+          </div>
+          <p class="text-[11px] text-[#6a6861] truncate hidden sm:block">
+            比較・まとめシート設計室 — 候補の整理と結論を1枚の紙面に組版
+          </p>
+        </div>
+      </a>
+
+      <!-- Top Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- スマホ専用：プレビュー確認ジャンプボタン -->
+        <a
+          href="#previewSection"
+          class="lg:hidden px-2 py-1.5 rounded-lg text-[11px] font-medium text-[#4a4842] bg-[#efede6] border border-[#d8d5cc] whitespace-nowrap"
+        >
+          プレビュー ↓
+        </a>
+
+        <button
+          id="btnResetSample"
+          type="button"
+          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium text-[#4a4842] hover:text-[#1c1d1f] bg-white hover:bg-[#f0eee8] border border-[#d8d5cc] whitespace-nowrap transition cursor-pointer"
+          title="現在のプリセット初期状態に戻します"
+        >
+          初期化
+        </button>
+
+        <button
+          id="btnOpenProModal"
+          type="button"
+          class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer border"
+        >
+          <span id="proBadgeDot" class="w-2 h-2 rounded-full shrink-0"></span>
+          <span id="proButtonLabel">PRO解除</span>
+        </button>
+
+        <button
+          id="btnExportPng"
+          type="button"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-[#1c1d1f] hover:bg-[#2f3135] text-white transition shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+        >
+          <span>PNG書き出し</span>
+        </button>
+
+        <button
+          id="btnExportBatch"
+          type="button"
+          class="hidden lg:inline-flex px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-[#f0eee8] text-[#1c1d1f] border border-[#d8d5cc] transition items-center gap-1 whitespace-nowrap cursor-pointer"
+          title="全4比率を一括で順番にPNG書き出し（PRO）"
+        >
+          <span>4比率一括</span>
+          <span id="batchProTag" class="text-[10px] px-1.5 py-0.5 rounded bg-[#ebe8e0] text-[#5c5952] font-mono">PRO</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Toast / Status Banner -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Main Collaborative Workspace -->
+  <main class="flex-1 max-w-[1680px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-3.5rem)]">
+    <!-- Left Control Panel (5 cols on lg) -->
+    <section class="lg:col-span-5 xl:col-span-4 bg-[#f7f6f2] border-b lg:border-b-0 lg:border-r border-[#dcd9d0] flex flex-col">
+      <!-- Primary 3 Tabs -->
+      <div class="grid grid-cols-3 border-b border-[#dcd9d0] bg-[#f2f0ea] p-1.5 gap-1.5">
+        <button
+          type="button"
+          data-tab="basic"
+          class="tab-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>基本・候補</span>
+        </button>
+        <button
+          type="button"
+          data-tab="axes"
+          class="tab-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>比較軸</span>
+        </button>
+        <button
+          type="button"
+          data-tab="format"
+          class="tab-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>流し込み・書式</span>
+        </button>
+      </div>
+
+      <!-- Tab Body Container -->
+      <div class="p-4 sm:p-5 space-y-5 overflow-y-auto flex-1">
+        <!-- TAB 1: 基本・候補 -->
+        <div id="tab-basic" class="tab-panel space-y-5">
+          <!-- Scene Presets -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold text-[#1c1d1f]">シーンプリセット（3種）</label>
+              <span class="text-[11px] text-[#7a776f]">切替で雛形を反映</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-preset="purchase"
+                class="preset-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
+              >
+                <div class="font-semibold text-[#1c1d1f]">購入・サービス比較</div>
+                <div class="text-[10px] text-[#6e6b63] mt-0.5">プラン・料金・仕様</div>
+              </button>
+              <button
+                type="button"
+                data-preset="venue"
+                class="preset-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
+              >
+                <div class="font-semibold text-[#1c1d1f]">店・宿・プラン比較</div>
+                <div class="text-[10px] text-[#6e6b63] mt-0.5">予算・立地・雰囲気</div>
+              </button>
+              <button
+                type="button"
+                data-preset="proposal"
+                class="preset-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer"
+              >
+                <div class="font-semibold text-[#1c1d1f]">企画・制作案の比較</div>
+                <div class="text-[10px] text-[#6e6b63] mt-0.5">構成・工数・狙い</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sheet Header Info -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3.5">
+            <div class="text-xs font-semibold text-[#1c1d1f] flex items-center justify-between">
+              <span>シート見出し・ステータス</span>
+              <span class="text-[11px] text-[#7a776f] font-mono">HEADER</span>
+            </div>
+
+            <div>
+              <label for="inputTitle" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                タイトル（比較テーマ）
+              </label>
+              <input
+                id="inputTitle"
+                type="text"
+                class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-sm font-medium focus:outline-none focus:border-[#1c1d1f]"
+                placeholder="例：動画編集ソフト・プラン比較"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputSubtitle" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                  サブタイトル・補足
+                </label>
+                <input
+                  id="inputSubtitle"
+                  type="text"
+                  class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                  placeholder="例：個人制作・月間10本ペース想定"
+                />
+              </div>
+
+              <div>
+                <label for="inputStatus" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                  ステータス pill
+                </label>
+                <div class="flex gap-1.5">
+                  <input
+                    id="inputStatus"
+                    type="text"
+                    class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                    placeholder="比較検討中"
+                  />
+                </div>
+                <div class="flex flex-wrap gap-1 mt-1.5">
+                  <button type="button" data-status-pill="比較検討中" class="status-chip text-[10px] px-2 py-0.5 rounded bg-[#efede6] hover:bg-[#e3dfd4] text-[#4a4842] cursor-pointer">比較検討中</button>
+                  <button type="button" data-status-pill="決定メモ" class="status-chip text-[10px] px-2 py-0.5 rounded bg-[#efede6] hover:bg-[#e3dfd4] text-[#4a4842] cursor-pointer">決定メモ</button>
+                  <button type="button" data-status-pill="候補整理" class="status-chip text-[10px] px-2 py-0.5 rounded bg-[#efede6] hover:bg-[#e3dfd4] text-[#4a4842] cursor-pointer">候補整理</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Candidate Count & Recommendation ("推し・結論") -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-semibold text-[#1c1d1f]">候補数（2〜4件）</label>
+              <div class="flex items-center gap-1.5" id="candidateCountButtons">
+                <button type="button" data-count="2" class="count-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">2</button>
+                <button type="button" data-count="3" class="count-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer">3</button>
+                <button type="button" data-count="4" class="count-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer flex items-center gap-1">
+                  <span>4</span>
+                  <span id="count4ProBadge" class="text-[9px] px-1 py-0.2 rounded bg-[#e8e4da] text-[#57544c]">PRO</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[#efede6] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label for="selectRecommended" class="text-xs font-semibold text-[#1c1d1f]">
+                  推し・おすすめ候補
+                </label>
+                <span class="text-[11px] text-[#7a776f]">シート上に「推し」バッジを表示</span>
+              </div>
+              <select
+                id="selectRecommended"
+                class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs font-medium focus:outline-none focus:border-[#1c1d1f]"
+              ></select>
+
+              <div>
+                <label for="inputConclusion" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                  迷ったらこれ・結論メモ
+                </label>
+                <textarea
+                  id="inputConclusion"
+                  rows="2"
+                  class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs leading-relaxed focus:outline-none focus:border-[#1c1d1f]"
+                  placeholder="例：初期費用を抑えつつ書き出し速度を重視するなら候補Bが最適。"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Candidates Editor -->
+          <div id="candidatesEditorList" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: 比較軸 -->
+        <div id="tab-axes" class="tab-panel hidden space-y-5">
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#1c1d1f]">比較軸の追加・並び替え</span>
+              <span id="axesProHint" class="text-[10px] px-2 py-0.5 rounded bg-[#efede6] text-[#5c5952] font-mono">
+                追加・入替：PRO
+              </span>
+            </div>
+            <div class="flex gap-2">
+              <input
+                id="inputNewAxis"
+                type="text"
+                class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                placeholder="例：サポート体制 / 拡張性 / 持ち運び"
+              />
+              <button
+                id="btnAddAxis"
+                type="button"
+                class="px-3.5 py-2 rounded-lg bg-[#1c1d1f] hover:bg-[#2f3135] text-white text-xs font-semibold transition shrink-0 cursor-pointer"
+              >
+                追加
+              </button>
+            </div>
+            <p class="text-[11px] text-[#6e6b63] leading-relaxed">
+              比較軸をONにすると、シートの横並びマトリクス（比較表）に1行ずつ表示されます。
+            </p>
+          </div>
+
+          <div id="axesListContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: 流し込み・書式 -->
+        <div id="tab-format" class="tab-panel hidden space-y-5">
+          <!-- Quick Memo Parser -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="quickMemoInput" class="text-xs font-semibold text-[#1c1d1f]">
+                雑メモから一発流し込み
+              </label>
+              <button
+                id="btnFillSampleMemo"
+                type="button"
+                class="text-[11px] font-medium text-[#4a4842] hover:text-[#1c1d1f] underline cursor-pointer"
+              >
+                サンプル文を入れる
+              </button>
+            </div>
+            <p class="text-[11px] text-[#6e6b63] leading-relaxed">
+              1行につき1候補を <span class="font-mono bg-[#f2f0ea] px-1 rounded">|</span> 区切り（または読点・スラッシュ）で書くと、候補名・価格/仕様・納期・メリット・注意点へ自動仕分けします。
+            </p>
+            <textarea
+              id="quickMemoInput"
+              rows="5"
+              class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs font-mono leading-relaxed focus:outline-none focus:border-[#1c1d1f]"
+              placeholder="A案 | 5,000円 | 納期3日 | メリット: 早い・安い | 注意点: 修正1回&#10;B案 | 12,000円 | 納期10日 | メリット: 高品質・相談可 | 注意点: 少し高め"
+            ></textarea>
+            <button
+              id="btnApplyMemo"
+              type="button"
+              class="w-full py-2 px-3 rounded-lg bg-[#1c1d1f] hover:bg-[#2f3135] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              テキストを候補に流し込む
+            </button>
+          </div>
+
+          <!-- Format / Aspect Ratio -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#1c1d1f]">出力フォーマット（4比率）</span>
+              <span class="text-[11px] text-[#7a776f]">無料：16:9 / 1:1</span>
+            </div>
+            <div id="formatButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- 8 Themes -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#1c1d1f]">装丁テーマ（全8種）</span>
+              <span class="text-[11px] text-[#7a776f]">無料：白銀・墨</span>
+            </div>
+            <div id="themeButtonsGrid" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Condition / Source / Date Note -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3">
+            <span class="text-xs font-semibold text-[#1c1d1f] block">前提条件・出典・作成日</span>
+            <div>
+              <label for="inputCondition" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                前提条件・出典メモ
+              </label>
+              <input
+                id="inputCondition"
+                type="text"
+                class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                placeholder="例：2026年12月時点の公式情報をもとに整理・税抜表記"
+              />
+            </div>
+            <div>
+              <label for="inputDateLabel" class="block text-[11px] font-medium text-[#55524b] mb-1">
+                作成日・バージョン表記
+              </label>
+              <input
+                id="inputDateLabel"
+                type="text"
+                class="w-full px-3 py-2 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs font-mono focus:outline-none focus:border-[#1c1d1f]"
+                placeholder="例：2026.12.10"
+              />
+            </div>
+          </div>
+
+          <!-- PRO Tools: Footer Credit & JSON Save/Load -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#1c1d1f]">PRO 拡張機能</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#efede6] text-[#5c5952] font-mono">PRO</span>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 py-1 cursor-pointer">
+              <div>
+                <div class="text-xs font-medium text-[#1c1d1f]">フッタークレジット「Designed with 裁 — SAI」を隠す</div>
+                <div class="text-[10px] text-[#6e6b63]">完全な自社・個人制作シートとして出力</div>
+              </div>
+              <input
+                id="toggleHideCredit"
+                type="checkbox"
+                class="w-4 h-4 accent-[#1c1d1f] cursor-pointer"
+              />
+            </label>
+
+            <div class="pt-2 border-t border-[#efede6] grid grid-cols-2 gap-2">
+              <button
+                id="btnSaveJson"
+                type="button"
+                class="py-2 px-3 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] hover:bg-[#efede6] text-xs font-semibold text-[#1c1d1f] transition cursor-pointer"
+              >
+                JSON保存
+              </button>
+              <label
+                class="py-2 px-3 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] hover:bg-[#efede6] text-xs font-semibold text-[#1c1d1f] transition cursor-pointer text-center"
+              >
+                <span>JSON読込</span>
+                <input id="inputLoadJson" type="file" accept="application/json,.json" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- プライバシー安心注記 -->
+          <div class="bg-white rounded-xl border border-[#e2dfd6] p-3.5 text-[11px] text-[#6e6b63] leading-relaxed">
+            <strong>プライバシー安心設計：</strong>入力された比較内容やアップロード画像はすべてお使いのブラウザ内でのみ処理されます。外部サーバーへデータが送信・保存されることはありません。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Live Preview Canvas Area (7 cols on lg) -->
+    <section id="previewSection" class="lg:col-span-7 xl:col-span-8 studio-desk flex flex-col items-center justify-between p-4 sm:p-6 lg:p-8 min-h-[540px]">
+      <!-- Top Preview Meta Bar -->
+      <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-4 bg-[#f7f6f2]/90 backdrop-blur border border-[#dcd9d0] rounded-xl px-3.5 py-2">
+        <div class="flex items-center gap-2 text-xs text-[#4a4842]">
+          <span class="font-semibold text-[#1c1d1f]">ライブ組版プレビュー</span>
+          <span class="text-[#b8b4aa]">/</span>
+          <span id="previewFormatLabel" class="font-mono text-[11px]">16:9 (1600×900)</span>
+          <span class="text-[#b8b4aa]">/</span>
+          <span id="previewThemeLabel" class="font-medium">白銀</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="text-[11px] text-[#6e6b63] mr-1 hidden sm:inline">比率切替:</span>
+          <button type="button" data-quick-format="16:9" class="quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer">16:9</button>
+          <button type="button" data-quick-format="1:1" class="quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer">1:1</button>
+          <button type="button" data-quick-format="9:16" class="quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer">9:16</button>
+          <button type="button" data-quick-format="note" class="quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer">note</button>
+        </div>
+      </div>
+
+      <!-- Responsive Sheet Stage -->
+      <div id="previewStage" class="w-full flex-1 flex items-center justify-center my-auto py-2">
+        <div id="sheetPreviewRoot" class="w-full transition-all duration-200 shadow-[0_18px_48px_rgba(24,24,22,0.14)] overflow-hidden"></div>
+      </div>
+
+      <!-- Bottom Subtle Hint -->
+      <div class="w-full max-w-4xl mt-4 text-center text-[11px] text-[#65625a]">
+        入力内容は自動保存されます。右上の「PNG書き出し」から高解像度画像を保存できます。
+      </div>
+    </section>
+  </main>
+
+  <!-- PRO Passcode Modal -->
+  <div
+    id="proModal"
+    class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="proModalTitle"
+  >
+    <div class="bg-[#faf9f6] border border-[#d6d2c7] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-[#737067]">SAI STUDIO PRO</div>
+          <h2 id="proModalTitle" class="font-serif text-lg font-bold text-[#1c1d1f] mt-0.5">
+            PRO版 パスコード解除
+          </h2>
+        </div>
+        <button
+          id="btnCloseProModal"
+          type="button"
+          class="w-8 h-8 rounded-lg border border-[#dcd9d0] bg-white hover:bg-[#efede6] text-sm font-semibold text-[#4a4842] flex items-center justify-center cursor-pointer"
+          aria-label="閉じる"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="bg-white border border-[#e4e0d6] rounded-xl p-3.5 text-xs text-[#4a4842] space-y-2 leading-relaxed">
+        <p class="font-semibold text-[#1c1d1f]">PRO版で解放される機能：</p>
+        <ul class="space-y-1 text-[11px] list-disc list-inside">
+          <li>全8種の装丁テーマ（生成り・灰桜・青磁・琥珀・深緋・群青）</li>
+          <li>全4比率（スマホ縦長 9:16・note見出し）＆ 4比率一括PNG書き出し</li>
+          <li>候補数4件・カスタム比較軸の追加と並び替え</li>
+          <li>JSON保存／読込・フッタークレジット非表示</li>
+        </ul>
+        <div class="pt-1.5">
+          <a
+            href="https://note.com/masa_ai25/n/n8f8dbcd856e3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-[#1c1d1f] underline underline-offset-4 hover:opacity-75"
+          >
+            <span>noteでPROパスコードを取得する（外部リンク）</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <form id="proUnlockForm" class="space-y-3">
+        <div>
+          <label for="inputProCode" class="block text-xs font-semibold text-[#1c1d1f] mb-1.5">
+            パスコードを入力
+          </label>
+          <input
+            id="inputProCode"
+            type="text"
+            autocomplete="off"
+            placeholder="SAI-XXXX-XXXX"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#cfcabe] bg-white text-sm font-mono uppercase tracking-wider focus:outline-none focus:border-[#1c1d1f]"
+          />
+          <p class="text-[11px] text-[#6e6b63] mt-1">※CreativeLA「全ツール共通PROパス（CLA-ALL-XXXX）」もそのまま入力できます。</p>
+          <p id="proModalFeedback" class="text-xs mt-1.5 min-h-[1.1rem]"></p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button
+            id="btnLockPro"
+            type="button"
+            class="px-3 py-2 rounded-xl border border-[#d6d3c9] bg-white hover:bg-[#efede6] text-xs font-medium text-[#5c5952] cursor-pointer hidden"
+          >
+            無料モードに戻す
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              id="btnCancelPro"
+              class="px-4 py-2 rounded-xl border border-[#d6d3c9] bg-white hover:bg-[#efede6] text-xs font-semibold text-[#4a4842] cursor-pointer"
+            >
+              閉じる
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-[#1c1d1f] hover:bg-[#2f3135] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              パスコードを適用
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Offscreen Canvas for High-Resolution PNG Export -->
+  <canvas id="exportCanvas" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 個別PROコード（ランダム英数字） ＋ 全ツール共通PROパス対応
+      const VALID_PASSCODES = ['SAI-M4P7-K2X8', 'CLA-ALL-2026'];
+      const STORAGE_KEY = 'sai_studio_state_v1';
+      const PRO_STORAGE_KEY = 'sai_studio_pro_unlocked_v1';
+
+      const FORMATS = [
+        {
+          id: '16:9',
+          label: 'X固定 (16:9)',
+          shortLabel: '16:9',
+          width: 1600,
+          height: 900,
+          free: true,
+          desc: '横長・タイムライン＆固定ポスト向け',
+        },
+        {
+          id: '1:1',
+          label: '正方形 (1:1)',
+          shortLabel: '1:1',
+          width: 1200,
+          height: 1200,
+          free: true,
+          desc: 'Instagram・一覧カード向け',
+        },
+        {
+          id: '9:16',
+          label: 'スマホ縦長 (9:16)',
+          shortLabel: '9:16',
+          width: 1080,
+          height: 1920,
+          free: false,
+          desc: 'ストーリーズ・縦スクロール閲覧向け',
+        },
+        {
+          id: 'note',
+          label: 'note見出し (1280×670)',
+          shortLabel: 'note',
+          width: 1280,
+          height: 670,
+          free: false,
+          desc: '記事トップ・サムネイル比率',
+        },
+      ];
+
+      const THEMES = [
+        {
+          id: 'shiragin',
+          name: '白銀',
+          free: true,
+          bg: '#f7f7f5',
+          surface: '#ffffff',
+          surfaceAlt: '#efefe9',
+          ink: '#1a1b1e',
+          muted: '#5e6168',
+          rule: '#d2d5dc',
+          accent: '#2c3545',
+          accentText: '#ffffff',
+          badgeBg: '#e7eaf0',
+          badgeText: '#232b38',
+          proTagBg: '#eef1f6',
+          proTagText: '#2c3545',
+        },
+        {
+          id: 'sumi',
+          name: '墨',
+          free: true,
+          bg: '#161719',
+          surface: '#1e2024',
+          surfaceAlt: '#26292e',
+          ink: '#f2efe9',
+          muted: '#a6a298',
+          rule: '#363a42',
+          accent: '#c8a96e',
+          accentText: '#161719',
+          badgeBg: '#2e2a20',
+          badgeText: '#e3c78e',
+          proTagBg: '#2b2820',
+          proTagText: '#d4b475',
+        },
+        {
+          id: 'kinari',
+          name: '生成り',
+          free: false,
+          bg: '#f5efe2',
+          surface: '#fbf7ef',
+          surfaceAlt: '#ece3d1',
+          ink: '#2d2419',
+          muted: '#736452',
+          rule: '#d8ccb8',
+          accent: '#6e5233',
+          accentText: '#fbf7ef',
+          badgeBg: '#e8dcc6',
+          badgeText: '#4d371e',
+          proTagBg: '#efe5d3',
+          proTagText: '#5e4529',
+        },
+        {
+          id: 'haizakura',
+          name: '灰桜',
+          free: false,
+          bg: '#f4ecee',
+          surface: '#fbf6f7',
+          surfaceAlt: '#eadce0',
+          ink: '#2d2026',
+          muted: '#755d67',
+          rule: '#dcc7ce',
+          accent: '#7c485b',
+          accentText: '#fbf6f7',
+          badgeBg: '#edd8df',
+          badgeText: '#5c3041',
+          proTagBg: '#f2e3e8',
+          proTagText: '#6d3c4e',
+        },
+        {
+          id: 'seiji',
+          name: '青磁',
+          free: false,
+          bg: '#eaf1ef',
+          surface: '#f5f9f8',
+          surfaceAlt: '#dce7e4',
+          ink: '#192b29',
+          muted: '#546e6a',
+          rule: '#c3d5d1',
+          accent: '#2c635c',
+          accentText: '#f5f9f8',
+          badgeBg: '#d4e6e2',
+          badgeText: '#1c4741',
+          proTagBg: '#e2efec',
+          proTagText: '#24544e',
+        },
+        {
+          id: 'kohaku',
+          name: '琥珀',
+          free: false,
+          bg: '#f4ece0',
+          surface: '#fbf6ee',
+          surfaceAlt: '#eadcc7',
+          ink: '#2b1e10',
+          muted: '#735b41',
+          rule: '#d9c5a7',
+          accent: '#9a5b1e',
+          accentText: '#fbf6ee',
+          badgeBg: '#eed9ba',
+          badgeText: '#6d3e11',
+          proTagBg: '#f3e5cf',
+          proTagText: '#844c17',
+        },
+        {
+          id: 'kokihi',
+          name: '深緋',
+          free: false,
+          bg: '#f6eceb',
+          surface: '#fcf7f6',
+          surfaceAlt: '#eedad8',
+          ink: '#2a1516',
+          muted: '#784e50',
+          rule: '#dfc2bf',
+          accent: '#9e2a2b',
+          accentText: '#fcf7f6',
+          badgeBg: '#f1d2d2',
+          badgeText: '#73191b',
+          proTagBg: '#f5e1e0',
+          proTagText: '#882224',
+        },
+        {
+          id: 'gunjo',
+          name: '群青',
+          free: false,
+          bg: '#eaeef5',
+          surface: '#f5f7fb',
+          surfaceAlt: '#dbe2ef',
+          ink: '#161e31',
+          muted: '#515e7a',
+          rule: '#c2cde0',
+          accent: '#23427a',
+          accentText: '#f5f7fb',
+          badgeBg: '#d2dcf0',
+          badgeText: '#18305c',
+          proTagBg: '#e1e8f5',
+          proTagText: '#1e3a6b',
+        },
+      ];
+
+      const PRESETS = {
+        purchase: {
+          title: '制作・編集ツール プラン比較',
+          subtitle: '個人クリエイター・月間制作10件ペースでの検討メモ',
+          status: '比較検討中',
+          recommendedId: 'c2',
+          conclusion: 'コストと書き出し速度のバランスを取るなら「候補B（スタンダード）」が最も合理的。まずは月単位で試用して実務負荷を検証する。',
+          condition: '2026年12月時点の公式料金・仕様をもとに整理（すべて税込換算の目安）',
+          dateLabel: '2026.12.10',
+          axes: [
+            { id: 'ax_price', label: '月額・費用感', visible: true },
+            { id: 'ax_speed', label: '作業・処理速度', visible: true },
+            { id: 'ax_fit', label: '向いている用途', visible: true },
+            { id: 'ax_caution', label: '注意点・制約', visible: true },
+          ],
+          candidates: [
+            {
+              id: 'c1',
+              name: '候補A：ライトプラン',
+              spec: '月額 1,480円 / 基本機能のみ',
+              pros: '固定費が低く抑えられる・操作がシンプル',
+              cons: '一括書き出しや大容量保存に制限あり',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '月額 1,480円',
+                ax_speed: '標準（単体処理）',
+                ax_fit: '月数件の軽作業',
+                ax_caution: '書き出し上限あり',
+              },
+            },
+            {
+              id: 'c2',
+              name: '候補B：スタンダード',
+              spec: '月額 2,980円 / 全テンプレ・一括出力',
+              pros: '一括書き出しで時短・履歴管理が快適',
+              cons: 'ライトより月1,500円高い',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '月額 2,980円',
+                ax_speed: '高速（一括対応）',
+                ax_fit: '継続的な制作・案件',
+                ax_caution: '年払い割引はなし',
+              },
+            },
+            {
+              id: 'c3',
+              name: '候補C：プロフェッショナル',
+              spec: '月額 5,800円 / チーム共有・優先処理',
+              pros: '複数メンバー共有・大容量アーカイブ対応',
+              cons: '個人利用ではオーバースペックになりやすい',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '月額 5,800円',
+                ax_speed: '最速（優先キュー）',
+                ax_fit: 'チーム・法人運用',
+                ax_caution: '個人には割高',
+              },
+            },
+            {
+              id: 'c4',
+              name: '候補D：買い切り旧版',
+              spec: '一括 9,800円 / 現行機能の一部のみ',
+              pros: '毎月の支払いが発生しない',
+              cons: '新フォーマットや一部機能に非対応',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '一括 9,800円',
+                ax_speed: '標準',
+                ax_fit: 'サブ用途・控え',
+                ax_caution: 'アップデート対象外',
+              },
+            },
+          ],
+        },
+        venue: {
+          title: '合宿・打合せ拠点 候補比較',
+          subtitle: '静かな集中環境・電源Wi-Fi・駅からのアクセスを重視',
+          status: '候補整理',
+          recommendedId: 'c1',
+          conclusion: '集中作業のしやすさと静けさを最優先するなら「候補A（旧校舎スタジオ）」が最適。大人数や会食重視なら候補Cも有効。',
+          condition: '平日利用・4〜6名想定・事前予約枠の確認が必要',
+          dateLabel: '2026.12.10',
+          axes: [
+            { id: 'ax_price', label: '利用料金目安', visible: true },
+            { id: 'ax_speed', label: 'アクセス・移動', visible: true },
+            { id: 'ax_fit', label: '空間・集中度', visible: true },
+            { id: 'ax_caution', label: '注意点・設備', visible: true },
+          ],
+          candidates: [
+            {
+              id: 'c1',
+              name: '候補A：静謐ワークルーム',
+              spec: '1時間 2,400円 / 貸切可・高速回線',
+              pros: '窓が大きく自然光がきれい・私語が少なく集中しやすい',
+              cons: '館内に売店がないため飲み物は事前調達が必要',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '2,400円 / 時間',
+                ax_speed: '駅から徒歩4分',
+                ax_fit: '少人数で集中作業',
+                ax_caution: '飲食持参ルールあり',
+              },
+            },
+            {
+              id: 'c2',
+              name: '候補B：駅近コワーキング個室',
+              spec: '1日 3,800円/名 / 電源・モニター貸出',
+              pros: '移動時間が最小・周辺に飲食店が豊富',
+              cons: '繁忙時間帯は廊下の音がやや響く',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '3,800円 / 日',
+                ax_speed: '駅から徒歩1分',
+                ax_fit: '短時間・機動力重視',
+                ax_caution: '個室数に限りあり',
+              },
+            },
+            {
+              id: 'c3',
+              name: '候補C：古民家サロン',
+              spec: '半日 18,000円 / 庭付き・キッチン併設',
+              pros: '気分転換しやすく企画ブレストに好相性',
+              cons: '駅からバス移動が必要・冬場は足元の冷え対策必須',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '18,000円 / 半日',
+                ax_speed: 'バス12分＋徒歩',
+                ax_fit: '企画会議・合宿',
+                ax_caution: '予約は2週間前まで',
+              },
+            },
+            {
+              id: 'c4',
+              name: '候補D：ホテルラウンジ席',
+              spec: 'ドリンク代のみ / 予約不可（先着）',
+              pros: '雰囲気が落ち着いており急な打合せにも使いやすい',
+              cons: '長時間の占有や資料広げすぎは不向き',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '1,200円前後 / 杯',
+                ax_speed: '駅から徒歩3分',
+                ax_fit: '1〜2時間の面談',
+                ax_caution: '席確保の確約なし',
+              },
+            },
+          ],
+        },
+        proposal: {
+          title: 'リリース構成・告知アプローチ比較',
+          subtitle: '公開初週の反応獲得と長期的な検索・保存資産化の両立',
+          status: '決定メモ',
+          recommendedId: 'c2',
+          conclusion: '即効性の紹介投稿と、後から見返される解説シートを組み合わせる「候補B」を主軸に据え、2週目以降に候補Cへ広げる。',
+          condition: '個人運営・SNS＋記事導線での公開スケジュール前提',
+          dateLabel: '2026.12.10',
+          axes: [
+            { id: 'ax_price', label: '制作コスト・工数', visible: true },
+            { id: 'ax_speed', label: '反応が出る速さ', visible: true },
+            { id: 'ax_fit', label: '向いている狙い', visible: true },
+            { id: 'ax_caution', label: 'リスク・留意点', visible: true },
+          ],
+          candidates: [
+            {
+              id: 'c1',
+              name: '案1：機能紹介ストレート',
+              spec: '制作 30分 / スクショ＋要点整理',
+              pros: '何ができるツールかが最短で伝わる',
+              cons: 'タイムラインで埋もれやすい場合がある',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '工数：少（30分）',
+                ax_speed: '初日から確認可能',
+                ax_fit: '概要の素早い共有',
+                ax_caution: '比較軸が薄め',
+              },
+            },
+            {
+              id: 'c2',
+              name: '案2：課題解決＋比較シート',
+              spec: '制作 60分 / 悩み提示＋Before/After',
+              pros: '「自分ごと化」されやすく保存・共有されやすい',
+              cons: '導入文を長くしすぎると離脱につながる',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '工数：中（60分）',
+                ax_speed: '公開1〜3日で蓄積',
+                ax_fit: '保存・納得感重視',
+                ax_caution: '冒頭3行を簡潔に',
+              },
+            },
+            {
+              id: 'c3',
+              name: '案3：実践フロー解説シリーズ',
+              spec: '制作 120分 / 3ステップ連続構成',
+              pros: '具体的な使い方が深く伝わり信頼につながる',
+              cons: '全編を作り切るまでの準備時間がかかる',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '工数：高（120分）',
+                ax_speed: '段階的に立ち上がり',
+                ax_fit: '丁寧なオンボード',
+                ax_caution: '途中で止まらない設計',
+              },
+            },
+            {
+              id: 'c4',
+              name: '案4：ミニマル告知のみ',
+              spec: '制作 15分 / 一言＋リンク案内',
+              pros: '更新頻度を保ちやすく身軽に動ける',
+              cons: '初見の人には価値が伝わりにくい',
+              imageData: '',
+              imageZoom: 1,
+              imagePosX: 50,
+              imagePosY: 50,
+              axisValues: {
+                ax_price: '工数：極小（15分）',
+                ax_speed: '即時投稿可能',
+                ax_fit: '既存フォロワー向け',
+                ax_caution: '新規獲得力は控えめ',
+              },
+            },
+          ],
+        },
+      };
+
+      let isProUnlocked = loadProStatus();
+      let state = loadState();
+      let activeTab = 'basic';
+
+      function loadProStatus() {
+        try {
+          return localStorage.getItem(PRO_STORAGE_KEY) === 'true';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function saveProStatus(unlocked) {
+        try {
+          localStorage.setItem(PRO_STORAGE_KEY, unlocked ? 'true' : 'false');
+        } catch (err) {}
+      }
+
+      function createDefaultState(presetKey = 'purchase') {
+        const base = PRESETS[presetKey] || PRESETS.purchase;
+        return {
+          preset: presetKey,
+          format: '16:9',
+          theme: 'shiragin',
+          candidateCount: 3,
+          hideCredit: false,
+          title: base.title,
+          subtitle: base.subtitle,
+          status: base.status,
+          recommendedId: base.recommendedId,
+          conclusion: base.conclusion,
+          condition: base.condition,
+          dateLabel: base.dateLabel,
+          axes: base.axes.map((a) => ({ ...a })),
+          candidates: base.candidates.map((c) => ({
+            ...c,
+            axisValues: { ...(c.axisValues || {}) },
+          })),
+        };
+      }
+
+      function normalizeState(raw) {
+        const fallback = createDefaultState(raw && raw.preset && PRESETS[raw.preset] ? raw.preset : 'purchase');
+        if (!raw || typeof raw !== 'object') return fallback;
+
+        const merged = {
+          ...fallback,
+          ...raw,
+          candidateCount: [2, 3, 4].includes(Number(raw.candidateCount)) ? Number(raw.candidateCount) : fallback.candidateCount,
+          hideCredit: Boolean(raw.hideCredit),
+          axes: Array.isArray(raw.axes) && raw.axes.length > 0 ? raw.axes : fallback.axes,
+          candidates: Array.isArray(raw.candidates) && raw.candidates.length >= 2 ? raw.candidates : fallback.candidates,
+        };
+
+        if (!isProUnlocked) {
+          if (merged.candidateCount > 3) merged.candidateCount = 3;
+          const fmtObj = FORMATS.find((f) => f.id === merged.format);
+          if (!fmtObj || !fmtObj.free) merged.format = '16:9';
+          const thmObj = THEMES.find((t) => t.id === merged.theme);
+          if (!thmObj || !thmObj.free) merged.theme = 'shiragin';
+          merged.hideCredit = false;
+        }
+
+        merged.candidates = merged.candidates.map((c, idx) => {
+          const axisValues = { ...(c.axisValues || {}) };
+          merged.axes.forEach((ax) => {
+            if (typeof axisValues[ax.id] !== 'string') {
+              if (ax.id === 'ax_price') axisValues[ax.id] = c.spec || '';
+              else if (ax.id === 'ax_caution') axisValues[ax.id] = c.cons || '';
+              else axisValues[ax.id] = idx === 0 ? (c.pros || '') : '';
+            }
+          });
+          return {
+            id: c.id || `c${idx + 1}`,
+            name: c.name || `候補${idx + 1}`,
+            spec: c.spec || '',
+            pros: c.pros || '',
+            cons: c.cons || '',
+            imageData: c.imageData || '',
+            imageZoom: Number(c.imageZoom) > 0 ? Number(c.imageZoom) : 1,
+            imagePosX: typeof c.imagePosX === 'number' ? c.imagePosX : 50,
+            imagePosY: typeof c.imagePosY === 'number' ? c.imagePosY : 50,
+            axisValues,
+          };
+        });
+
+        if (!merged.candidates.some((c) => c.id === merged.recommendedId)) {
+          merged.recommendedId = merged.candidates[0].id;
+        }
+
+        return merged;
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return createDefaultState('purchase');
+          return normalizeState(JSON.parse(saved));
+        } catch (err) {
+          return createDefaultState('purchase');
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('一部データがサイズ上限を超えたため自動保存をスキップしました', 'warn');
+        }
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const bgClass =
+          type === 'error'
+            ? 'bg-[#7a1c1c] text-white'
+            : type === 'warn'
+            ? 'bg-[#4f3b16] text-[#fdf8ee]'
+            : 'bg-[#1c1d1f] text-white';
+        el.className = `${bgClass} px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg transition-all duration-300 pointer-events-auto`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(6px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function requirePro(featureName, onUnlocked) {
+        if (isProUnlocked) {
+          if (typeof onUnlocked === 'function') onUnlocked();
+          return true;
+        }
+        openProModal(`「${featureName}」はPRO版機能です。パスコードを入力すると解放されます。`);
+        return false;
+      }
+
+      function openProModal(customMsg = '') {
+        const modal = document.getElementById('proModal');
+        const feedback = document.getElementById('proModalFeedback');
+        const lockBtn = document.getElementById('btnLockPro');
+        const inputCode = document.getElementById('inputProCode');
+
+        feedback.textContent = customMsg || (isProUnlocked ? '現在PRO版が有効化されています。' : '');
+        feedback.className = `text-xs mt-1.5 min-h-[1.1rem] ${
+          isProUnlocked ? 'text-[#24544e] font-medium' : 'text-[#6e6b63]'
+        }`;
+        lockBtn.classList.toggle('hidden', !isProUnlocked);
+        inputCode.value = '';
+        modal.classList.remove('hidden');
+        setTimeout(() => inputCode.focus(), 40);
+      }
+
+      function closeProModal() {
+        document.getElementById('proModal').classList.add('hidden');
+      }
+
+      function syncProHeaderUI() {
+        const btn = document.getElementById('btnOpenProModal');
+        const dot = document.getElementById('proBadgeDot');
+        const label = document.getElementById('proButtonLabel');
+        const count4Badge = document.getElementById('count4ProBadge');
+        const axesHint = document.getElementById('axesProHint');
+        const batchTag = document.getElementById('batchProTag');
+
+        if (isProUnlocked) {
+          btn.className =
+            'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer border bg-[#2c3545] text-white border-[#2c3545]';
+          dot.className = 'w-2 h-2 rounded-full bg-[#8be0b6] shrink-0';
+          label.textContent = 'PRO解除済';
+          if (count4Badge) {
+            count4Badge.textContent = 'PRO済';
+            count4Badge.className = 'text-[9px] px-1 py-0.2 rounded bg-[#dce8e3] text-[#1f4d43]';
+          }
+          if (axesHint) {
+            axesHint.textContent = 'PRO 有効';
+            axesHint.className = 'text-[10px] px-2 py-0.5 rounded bg-[#dce8e3] text-[#1f4d43] font-mono';
+          }
+          if (batchTag) {
+            batchTag.textContent = 'ALL 4';
+            batchTag.className = 'text-[10px] px-1.5 py-0.5 rounded bg-[#dce8e3] text-[#1f4d43] font-mono';
+          }
+        } else {
+          btn.className =
+            'px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer border bg-white hover:bg-[#f0eee8] text-[#1c1d1f] border-[#cfcabe]';
+          dot.className = 'w-2 h-2 rounded-full bg-[#b58b3c] shrink-0';
+          label.textContent = 'PRO解除';
+          if (count4Badge) {
+            count4Badge.textContent = 'PRO';
+            count4Badge.className = 'text-[9px] px-1 py-0.2 rounded bg-[#e8e4da] text-[#57544c]';
+          }
+          if (axesHint) {
+            axesHint.textContent = '追加・入替：PRO';
+            axesHint.className = 'text-[10px] px-2 py-0.5 rounded bg-[#efede6] text-[#5c5952] font-mono';
+          }
+          if (batchTag) {
+            batchTag.textContent = 'PRO';
+            batchTag.className = 'text-[10px] px-1.5 py-0.5 rounded bg-[#ebe8e0] text-[#5c5952] font-mono';
+          }
+        }
+      }
+
+      function parseQuickMemo(rawText) {
+        const lines = String(rawText || '')
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) return [];
+
+        return lines.slice(0, 4).map((line, idx) => {
+          let parts = line.split(/[|｜]/).map((s) => s.trim()).filter(Boolean);
+          if (parts.length === 1 && line.includes('/')) {
+            parts = line.split('/').map((s) => s.trim()).filter(Boolean);
+          }
+
+          const existing = state.candidates[idx] || {
+            id: `c${idx + 1}`,
+            imageData: '',
+            imageZoom: 1,
+            imagePosX: 50,
+            imagePosY: 50,
+            axisValues: {},
+          };
+
+          let name = parts[0] || `候補${idx + 1}`;
+          let spec = parts[1] || '';
+          let pros = '';
+          let cons = '';
+          const extraBits = [];
+
+          for (let i = 2; i < parts.length; i++) {
+            const p = parts[i];
+            if (/^(メリット|強み|良い点|pros)[:：]/i.test(p)) {
+              pros = p.replace(/^(メリット|強み|良い点|pros)[:：]\s*/i, '').trim();
+            } else if (/^(注意点|デメリット|懸念|弱み|cons)[:：]/i.test(p)) {
+              cons = p.replace(/^(注意点|デメリット|懸念|弱み|cons)[:：]\s*/i, '').trim();
+            } else {
+              extraBits.push(p);
+            }
+          }
+
+          if (!pros && extraBits.length > 0) {
+            pros = extraBits[0];
+            if (extraBits.length > 1 && !cons) cons = extraBits.slice(1).join(' / ');
+          } else if (extraBits.length > 0 && !spec) {
+            spec = extraBits.join(' / ');
+          }
+
+          const axisValues = { ...(existing.axisValues || {}) };
+          state.axes.forEach((ax, axIdx) => {
+            if (ax.id === 'ax_price' && spec) axisValues[ax.id] = spec;
+            else if (ax.id === 'ax_caution' && cons) axisValues[ax.id] = cons;
+            else if (ax.id === 'ax_speed' && extraBits[0]) axisValues[ax.id] = extraBits[0];
+            else if (ax.id === 'ax_fit' && pros) axisValues[ax.id] = pros;
+            else if (axIdx === 0 && spec) axisValues[ax.id] = spec;
+          });
+
+          return {
+            ...existing,
+            name,
+            spec,
+            pros,
+            cons,
+            axisValues,
+          };
+        });
+      }
+
+      function renderAllUI() {
+        syncProHeaderUI();
+        renderTabsUI();
+        renderBasicTabUI();
+        renderAxesTabUI();
+        renderFormatTabUI();
+        renderLivePreview();
+      }
+
+      function renderTabsUI() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const t = btn.getAttribute('data-tab');
+          const active = t === activeTab;
+          btn.className = active
+            ? 'tab-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap bg-white text-[#1c1d1f] shadow-2xs border border-[#dcd9d0]'
+            : 'tab-btn py-2 px-2 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap text-[#5c5952] hover:text-[#1c1d1f] hover:bg-white/60 border border-transparent';
+        });
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${activeTab}`);
+        });
+      }
+
+      function renderBasicTabUI() {
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const p = btn.getAttribute('data-preset');
+          const active = p === state.preset;
+          btn.className = active
+            ? 'preset-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer border-[#1c1d1f] bg-[#f4f2ec] ring-1 ring-[#1c1d1f]'
+            : 'preset-btn text-left p-2.5 rounded-lg border text-xs transition cursor-pointer border-[#e2dfd6] bg-[#faf9f6] hover:bg-[#f2efe8]';
+        });
+
+        const inputTitle = document.getElementById('inputTitle');
+        const inputSubtitle = document.getElementById('inputSubtitle');
+        const inputStatus = document.getElementById('inputStatus');
+        const inputConclusion = document.getElementById('inputConclusion');
+
+        if (document.activeElement !== inputTitle) inputTitle.value = state.title;
+        if (document.activeElement !== inputSubtitle) inputSubtitle.value = state.subtitle;
+        if (document.activeElement !== inputStatus) inputStatus.value = state.status;
+        if (document.activeElement !== inputConclusion) inputConclusion.value = state.conclusion;
+
+        document.querySelectorAll('.count-btn').forEach((btn) => {
+          const cNum = Number(btn.getAttribute('data-count'));
+          const active = state.candidateCount === cNum;
+          btn.className = active
+            ? 'count-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer flex items-center gap-1 bg-[#1c1d1f] text-white border-[#1c1d1f]'
+            : 'count-btn px-3 py-1 rounded-lg text-xs font-mono font-semibold border transition cursor-pointer flex items-center gap-1 bg-[#faf9f6] hover:bg-[#efede6] text-[#1c1d1f] border-[#d6d3c9]';
+        });
+
+        const selectRec = document.getElementById('selectRecommended');
+        const activeCandidates = state.candidates.slice(0, state.candidateCount);
+        selectRec.innerHTML = activeCandidates
+          .map(
+            (c, i) =>
+              `<option value="${escapeAttr(c.id)}" ${c.id === state.recommendedId ? 'selected' : ''}>${escapeHtml(
+                c.name || `候補${i + 1}`
+              )}</option>`
+          )
+          .join('');
+
+        const listEl = document.getElementById('candidatesEditorList');
+        const currentFocused = document.activeElement;
+        const focusedMeta =
+          currentFocused && currentFocused.dataset && currentFocused.dataset.candField
+            ? {
+                id: currentFocused.dataset.candId,
+                field: currentFocused.dataset.candField,
+                selStart: currentFocused.selectionStart,
+                selEnd: currentFocused.selectionEnd,
+              }
+            : null;
+
+        listEl.innerHTML = activeCandidates
+          .map((cand, idx) => {
+            const isRec = cand.id === state.recommendedId;
+            return `
+              <div class="bg-white rounded-xl border ${isRec ? 'border-[#1c1d1f]' : 'border-[#e2dfd6]'} p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-[#efede6] text-[#2d2b26]">
+                      0${idx + 1}
+                    </span>
+                    <span class="text-xs font-semibold text-[#1c1d1f]">候補の詳細</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-set-rec="${escapeAttr(cand.id)}"
+                    class="text-[11px] px-2.5 py-1 rounded-lg border font-medium transition cursor-pointer whitespace-nowrap ${
+                      isRec
+                        ? 'bg-[#1c1d1f] text-white border-[#1c1d1f]'
+                        : 'bg-[#faf9f6] text-[#4a4842] border-[#d6d3c9] hover:bg-[#efede6]'
+                    }"
+                  >
+                    ${isRec ? '★ 推し指定中' : '☆ 推しにする'}
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-medium text-[#55524b] mb-1">候補名</label>
+                    <input
+                      type="text"
+                      data-cand-id="${escapeAttr(cand.id)}"
+                      data-cand-field="name"
+                      value="${escapeAttr(cand.name)}"
+                      class="cand-input w-full px-2.5 py-1.5 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs font-medium focus:outline-none focus:border-[#1c1d1f]"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-[#55524b] mb-1">価格・スペック要約</label>
+                    <input
+                      type="text"
+                      data-cand-id="${escapeAttr(cand.id)}"
+                      data-cand-field="spec"
+                      value="${escapeAttr(cand.spec)}"
+                      class="cand-input w-full px-2.5 py-1.5 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-medium text-[#55524b] mb-1">メリット・強み</label>
+                  <input
+                    type="text"
+                    data-cand-id="${escapeAttr(cand.id)}"
+                    data-cand-field="pros"
+                    value="${escapeAttr(cand.pros)}"
+                    class="cand-input w-full px-2.5 py-1.5 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-medium text-[#55524b] mb-1">注意点・懸念</label>
+                  <input
+                    type="text"
+                    data-cand-id="${escapeAttr(cand.id)}"
+                    data-cand-field="cons"
+                    value="${escapeAttr(cand.cons)}"
+                    class="cand-input w-full px-2.5 py-1.5 rounded-lg border border-[#d6d3c9] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                  />
+                </div>
+
+                <div class="pt-2 border-t border-[#f0ede6] space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-medium text-[#55524b]">参考画像（任意）</span>
+                    <div class="flex items-center gap-2">
+                      <label class="text-[11px] px-2.5 py-1 rounded-md border border-[#d6d3c9] bg-[#faf9f6] hover:bg-[#efede6] text-[#1c1d1f] font-medium cursor-pointer whitespace-nowrap">
+                        <span>画像を選ぶ</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          data-cand-img-id="${escapeAttr(cand.id)}"
+                          class="cand-img-input hidden"
+                        />
+                      </label>
+                      ${
+                        cand.imageData
+                          ? `<button type="button" data-clear-img="${escapeAttr(
+                              cand.id
+                            )}" class="text-[11px] text-[#7a2828] hover:underline cursor-pointer">削除</button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+
+                  ${
+                    cand.imageData
+                      ? `
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                      <div>
+                        <div class="flex justify-between text-[10px] text-[#6e6b63]">
+                          <span>拡大</span>
+                          <span class="font-mono">${Math.round((cand.imageZoom || 1) * 100)}%</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="1"
+                          max="2.2"
+                          step="0.05"
+                          value="${cand.imageZoom || 1}"
+                          data-cand-zoom-id="${escapeAttr(cand.id)}"
+                          class="studio-slider w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-[10px] text-[#6e6b63]">
+                          <span>左右</span>
+                          <span class="font-mono">${Math.round(cand.imagePosX ?? 50)}%</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="${cand.imagePosX ?? 50}"
+                          data-cand-posx-id="${escapeAttr(cand.id)}"
+                          class="studio-slider w-full mt-1"
+                        />
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-[10px] text-[#6e6b63]">
+                          <span>上下</span>
+                          <span class="font-mono">${Math.round(cand.imagePosY ?? 50)}%</span>
+                        </div>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="${cand.imagePosY ?? 50}"
+                          data-cand-posy-id="${escapeAttr(cand.id)}"
+                          class="studio-slider w-full mt-1"
+                        />
+                      </div>
+                    </div>
+                  `
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        if (focusedMeta) {
+          const restored = listEl.querySelector(
+            `[data-cand-id="${CSS.escape(focusedMeta.id)}"][data-cand-field="${CSS.escape(focusedMeta.field)}"]`
+          );
+          if (restored) {
+            restored.focus();
+            if (typeof focusedMeta.selStart === 'number') {
+              try {
+                restored.setSelectionRange(focusedMeta.selStart, focusedMeta.selEnd);
+              } catch (e) {}
+            }
+          }
+        }
+      }
+
+      function renderAxesTabUI() {
+        const container = document.getElementById('axesListContainer');
+        const activeCandidates = state.candidates.slice(0, state.candidateCount);
+        const focusedAxisInput =
+          document.activeElement && document.activeElement.dataset && document.activeElement.dataset.axisId
+            ? {
+                axisId: document.activeElement.dataset.axisId,
+                candId: document.activeElement.dataset.axisCandId,
+                selStart: document.activeElement.selectionStart,
+                selEnd: document.activeElement.selectionEnd,
+              }
+            : null;
+
+        container.innerHTML = state.axes
+          .map((ax, idx) => {
+            const isFirst = idx === 0;
+            const isLast = idx === state.axes.length - 1;
+            const canRemove = state.axes.length > 1;
+            return `
+              <div class="bg-white rounded-xl border border-[#e2dfd6] p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer select-none min-w-0">
+                    <input
+                      type="checkbox"
+                      data-toggle-axis="${escapeAttr(ax.id)}"
+                      ${ax.visible ? 'checked' : ''}
+                      class="w-4 h-4 accent-[#1c1d1f] cursor-pointer shrink-0"
+                    />
+                    <span class="text-xs font-semibold text-[#1c1d1f] truncate">${escapeHtml(ax.label)}</span>
+                  </label>
+
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      data-move-axis="${escapeAttr(ax.id)}"
+                      data-dir="-1"
+                      ${isFirst ? 'disabled' : ''}
+                      class="px-2 py-1 rounded border border-[#d6d3c9] text-[11px] font-mono bg-[#faf9f6] hover:bg-[#efede6] disabled:opacity-35 cursor-pointer"
+                      title="上へ移動"
+                    >↑</button>
+                    <button
+                      type="button"
+                      data-move-axis="${escapeAttr(ax.id)}"
+                      data-dir="1"
+                      ${isLast ? 'disabled' : ''}
+                      class="px-2 py-1 rounded border border-[#d6d3c9] text-[11px] font-mono bg-[#faf9f6] hover:bg-[#efede6] disabled:opacity-35 cursor-pointer"
+                      title="下へ移動"
+                    >↓</button>
+                    ${
+                      canRemove
+                        ? `<button
+                            type="button"
+                            data-remove-axis="${escapeAttr(ax.id)}"
+                            class="px-2 py-1 rounded border border-[#e5c9c9] text-[11px] bg-[#fdf6f6] hover:bg-[#f9e6e6] text-[#7a2424] cursor-pointer ml-1"
+                            title="この軸を削除"
+                          >×</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+
+                ${
+                  ax.visible
+                    ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    ${activeCandidates
+                      .map((cand) => {
+                        const val = (cand.axisValues && cand.axisValues[ax.id]) || '';
+                        return `
+                          <div>
+                            <label class="block text-[10px] text-[#6e6b63] truncate mb-0.5">${escapeHtml(
+                              cand.name
+                            )}</label>
+                            <input
+                              type="text"
+                              data-axis-id="${escapeAttr(ax.id)}"
+                              data-axis-cand-id="${escapeAttr(cand.id)}"
+                              value="${escapeAttr(val)}"
+                              class="axis-cell-input w-full px-2.5 py-1.5 rounded-lg border border-[#dcd9d0] bg-[#faf9f6] text-xs focus:outline-none focus:border-[#1c1d1f]"
+                              placeholder="未入力"
+                            />
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                `
+                    : `<div class="text-[11px] text-[#8a867d]">非表示中（チェックを入れるとシートの比較行に表示）</div>`
+                }
+              </div>
+            `;
+          })
+          .join('');
+
+        if (focusedAxisInput) {
+          const el = container.querySelector(
+            `[data-axis-id="${CSS.escape(focusedAxisInput.axisId)}"][data-axis-cand-id="${CSS.escape(
+              focusedAxisInput.candId
+            )}"]`
+          );
+          if (el) {
+            el.focus();
+            if (typeof focusedAxisInput.selStart === 'number') {
+              try {
+                el.setSelectionRange(focusedAxisInput.selStart, focusedAxisInput.selEnd);
+              } catch (e) {}
+            }
+          }
+        }
+      }
+
+      function renderFormatTabUI() {
+        const fmtGrid = document.getElementById('formatButtonsGrid');
+        fmtGrid.innerHTML = FORMATS.map((f) => {
+          const active = state.format === f.id;
+          const locked = !f.free && !isProUnlocked;
+          return `
+            <button
+              type="button"
+              data-select-format="${f.id}"
+              class="p-2.5 rounded-xl border text-left transition cursor-pointer flex items-start justify-between gap-2 ${
+                active
+                  ? 'border-[#1c1d1f] bg-[#f3f1ea] ring-1 ring-[#1c1d1f]'
+                  : 'border-[#e2dfd6] bg-[#faf9f6] hover:bg-[#f2efe8]'
+              }"
+            >
+              <div>
+                <div class="text-xs font-semibold text-[#1c1d1f]">${escapeHtml(f.label)}</div>
+                <div class="text-[10px] text-[#6e6b63] mt-0.5">${escapeHtml(f.desc)}</div>
+              </div>
+              ${
+                locked
+                  ? `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#e8e4da] text-[#57544c] shrink-0">PRO</span>`
+                  : ''
+              }
+            </button>
+          `;
+        }).join('');
+
+        const thmGrid = document.getElementById('themeButtonsGrid');
+        thmGrid.innerHTML = THEMES.map((t) => {
+          const active = state.theme === t.id;
+          const locked = !t.free && !isProUnlocked;
+          return `
+            <button
+              type="button"
+              data-select-theme="${t.id}"
+              class="p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-2 ${
+                active
+                  ? 'border-[#1c1d1f] bg-[#f3f1ea] ring-1 ring-[#1c1d1f]'
+                  : 'border-[#e2dfd6] bg-[#faf9f6] hover:bg-[#f2efe8]'
+              }"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <span
+                  class="w-5 h-5 rounded-md border border-black/15 shrink-0 flex items-center justify-center text-[10px] font-bold"
+                  style="background:${t.bg}; color:${t.accent};"
+                >裁</span>
+                <span class="text-xs font-semibold text-[#1c1d1f] truncate">${escapeHtml(t.name)}</span>
+              </div>
+              ${
+                locked
+                  ? `<span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#e8e4da] text-[#57544c] shrink-0">PRO</span>`
+                  : ''
+              }
+            </button>
+          `;
+        }).join('');
+
+        const inputCondition = document.getElementById('inputCondition');
+        const inputDateLabel = document.getElementById('inputDateLabel');
+        const toggleHideCredit = document.getElementById('toggleHideCredit');
+
+        if (document.activeElement !== inputCondition) inputCondition.value = state.condition;
+        if (document.activeElement !== inputDateLabel) inputDateLabel.value = state.dateLabel;
+        toggleHideCredit.checked = Boolean(state.hideCredit && isProUnlocked);
+      }
+
+      function getCurrentTheme() {
+        return THEMES.find((t) => t.id === state.theme) || THEMES[0];
+      }
+
+      function getCurrentFormat() {
+        return FORMATS.find((f) => f.id === state.format) || FORMATS[0];
+      }
+
+      function renderLivePreview() {
+        const theme = getCurrentTheme();
+        const fmt = getCurrentFormat();
+        const activeCandidates = state.candidates.slice(0, state.candidateCount);
+        const visibleAxes = state.axes.filter((a) => a.visible);
+        const recommendedCand =
+          activeCandidates.find((c) => c.id === state.recommendedId) || activeCandidates[0];
+
+        document.getElementById('previewFormatLabel').textContent = `${fmt.shortLabel} (${fmt.width}×${fmt.height})`;
+        document.getElementById('previewThemeLabel').textContent = theme.name;
+
+        document.querySelectorAll('.quick-fmt-btn').forEach((btn) => {
+          const qf = btn.getAttribute('data-quick-format');
+          const active = qf === fmt.id;
+          btn.className = active
+            ? 'quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer bg-[#1c1d1f] text-white border-[#1c1d1f]'
+            : 'quick-fmt-btn px-2 py-1 rounded text-[11px] font-mono border transition cursor-pointer bg-white hover:bg-[#efede6] text-[#4a4842] border-[#d6d3c9]';
+        });
+
+        const root = document.getElementById('sheetPreviewRoot');
+        const isVertical = fmt.id === '9:16';
+        const isCompactHeight = fmt.id === 'note' || fmt.id === '16:9';
+
+        let maxWClass = 'max-w-[780px]';
+        if (fmt.id === '1:1') maxWClass = 'max-w-[580px]';
+        else if (fmt.id === '9:16') maxWClass = 'max-w-[390px]';
+        else if (fmt.id === 'note') maxWClass = 'max-w-[740px]';
+
+        root.className = `${maxWClass} w-full transition-all duration-200 shadow-[0_18px_48px_rgba(24,24,22,0.14)] overflow-hidden`;
+        root.style.aspectRatio = `${fmt.width} / ${fmt.height}`;
+        root.style.backgroundColor = theme.bg;
+        root.style.color = theme.ink;
+        root.style.border = `1px solid ${theme.rule}`;
+
+        const gridColsClass = isVertical
+          ? 'grid-cols-1'
+          : activeCandidates.length === 2
+          ? 'grid-cols-2'
+          : activeCandidates.length === 3
+          ? 'grid-cols-3'
+          : 'grid-cols-2 md:grid-cols-4';
+
+        const cardsHtml = activeCandidates
+          .map((cand, idx) => {
+            const isRec = cand.id === state.recommendedId;
+            const zoom = cand.imageZoom || 1;
+            const px = cand.imagePosX ?? 50;
+            const py = cand.imagePosY ?? 50;
+
+            return `
+              <div
+                class="flex flex-col justify-between p-3 ${isCompactHeight ? 'sm:p-3' : 'sm:p-3.5'} transition"
+                style="
+                  background-color: ${theme.surface};
+                  border: ${isRec ? `1.5px solid ${theme.accent}` : `1px solid ${theme.rule}`};
+                "
+              >
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <span class="text-[10px] font-mono opacity-65">0${idx + 1}</span>
+                    ${
+                      isRec
+                        ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 shrink-0" style="background:${theme.accent}; color:${theme.accentText};">推し</span>`
+                        : ''
+                    }
+                  </div>
+
+                  <div class="font-serif font-bold ${isVertical ? 'text-sm' : 'text-xs sm:text-sm'} leading-snug break-words">
+                    ${escapeHtml(cand.name || `候補${idx + 1}`)}
+                  </div>
+
+                  ${
+                    cand.spec
+                      ? `<div class="text-[11px] font-medium leading-snug break-words" style="color:${theme.accent};">${escapeHtml(
+                          cand.spec
+                        )}</div>`
+                      : ''
+                  }
+
+                  ${
+                    cand.imageData
+                      ? `
+                    <div class="w-full ${isVertical ? 'h-24' : 'h-16 sm:h-20'} overflow-hidden my-1.5" style="border:1px solid ${theme.rule}; background:${theme.surfaceAlt};">
+                      <img
+                        src="${cand.imageData}"
+                        alt="${escapeAttr(cand.name)}"
+                        class="w-full h-full object-cover"
+                        style="transform: scale(${zoom}); transform-origin: ${px}% ${py}%; object-position: ${px}% ${py}%;"
+                      />
+                    </div>
+                  `
+                      : ''
+                  }
+
+                  ${
+                    cand.pros
+                      ? `<div class="text-[10px] sm:text-[11px] leading-snug break-words">
+                          <span class="font-semibold" style="color:${theme.accent};">＋</span> ${escapeHtml(cand.pros)}
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    cand.cons
+                      ? `<div class="text-[10px] sm:text-[11px] leading-snug break-words opacity-85">
+                          <span class="font-semibold">−</span> ${escapeHtml(cand.cons)}
+                        </div>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const matrixHtml =
+          visibleAxes.length > 0 && !isCompactHeight
+            ? `
+          <div class="mt-2.5 overflow-hidden" style="border:1px solid ${theme.rule}; background:${theme.surface};">
+            <div
+              class="grid text-[10px] sm:text-[11px] font-semibold"
+              style="
+                grid-template-columns: minmax(76px, 0.9fr) repeat(${activeCandidates.length}, minmax(0, 1fr));
+                background:${theme.surfaceAlt};
+                border-bottom:1px solid ${theme.rule};
+              "
+            >
+              <div class="px-2 py-1.5" style="border-right:1px solid ${theme.rule};">比較軸</div>
+              ${activeCandidates
+                .map(
+                  (c, i) => `
+                <div class="px-2 py-1.5 truncate" style="${
+                    i < activeCandidates.length - 1 ? `border-right:1px solid ${theme.rule};` : ''
+                  }">${escapeHtml(c.name || `候補${i + 1}`)}</div>
+              `
+                )
+                .join('')}
+            </div>
+            ${visibleAxes
+              .map(
+                (ax, rIdx) => `
+              <div
+                class="grid text-[10px] sm:text-[11px]"
+                style="
+                  grid-template-columns: minmax(76px, 0.9fr) repeat(${activeCandidates.length}, minmax(0, 1fr));
+                  ${rIdx < visibleAxes.length - 1 ? `border-bottom:1px solid ${theme.rule};` : ''}
+                "
+              >
+                <div class="px-2 py-1.5 font-medium" style="color:${theme.muted}; border-right:1px solid ${
+                  theme.rule
+                };">${escapeHtml(ax.label)}</div>
+                ${activeCandidates
+                  .map((c, cIdx) => {
+                    const cellText = (c.axisValues && c.axisValues[ax.id]) || '—';
+                    return `<div class="px-2 py-1.5 break-words" style="${
+                      cIdx < activeCandidates.length - 1 ? `border-right:1px solid ${theme.rule};` : ''
+                    }">${escapeHtml(cellText)}</div>`;
+                  })
+                  .join('')}
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `
+            : '';
+
+        const showCredit = !(state.hideCredit && isProUnlocked);
+
+        root.innerHTML = `
+          <div class="w-full h-full flex flex-col justify-between ${
+            isVertical ? 'p-4' : isCompactHeight ? 'p-4 sm:p-5' : 'p-4 sm:p-6'
+          }" style="box-sizing:border-box;">
+            <div class="pb-2.5 mb-2.5 flex items-start justify-between gap-3" style="border-bottom:1px solid ${theme.rule};">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[9px] font-mono tracking-[0.18em] uppercase" style="color:${theme.muted};">
+                    COMPARISON SHEET
+                  </span>
+                  ${
+                    state.status
+                      ? `<span class="text-[10px] font-semibold px-2 py-0.5" style="background:${theme.badgeBg}; color:${theme.badgeText};">${escapeHtml(
+                          state.status
+                        )}</span>`
+                      : ''
+                  }
+                </div>
+                <h1 class="font-serif font-bold ${
+                  isVertical ? 'text-base' : isCompactHeight ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
+                } tracking-tight mt-1 leading-tight break-words">
+                  ${escapeHtml(state.title || '比較シート')}
+                </h1>
+                ${
+                  state.subtitle
+                    ? `<p class="text-[10px] sm:text-[11px] mt-0.5 truncate" style="color:${theme.muted};">${escapeHtml(
+                        state.subtitle
+                      )}</p>`
+                    : ''
+                }
+              </div>
+
+              ${
+                state.dateLabel
+                  ? `<div class="text-[10px] font-mono shrink-0 pt-0.5" style="color:${theme.muted};">${escapeHtml(
+                      state.dateLabel
+                    )}</div>`
+                  : ''
+              }
+            </div>
+
+            <div class="flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+              <div class="grid ${gridColsClass} gap-2.5">
+                ${cardsHtml}
+              </div>
+              ${matrixHtml}
+            </div>
+
+            ${
+              state.conclusion || recommendedCand
+                ? `
+              <div class="mt-2.5 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="background:${theme.surface}; border:1px solid ${theme.rule}; border-left:3.5px solid ${theme.accent};">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color:${theme.accent};">
+                    <span>結論・おすすめ</span>
+                    ${
+                      recommendedCand
+                        ? `<span>／ ${escapeHtml(recommendedCand.name)}</span>`
+                        : ''
+                    }
+                  </div>
+                  ${
+                    state.conclusion
+                      ? `<p class="text-[10px] sm:text-[11px] leading-snug break-words">${escapeHtml(state.conclusion)}</p>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            <div class="mt-2 pt-1.5 flex items-center justify-between gap-3 text-[9px] sm:text-[10px]" style="border-top:1px solid ${theme.rule}; color:${theme.muted};">
+              <span class="truncate">${escapeHtml(state.condition || '')}</span>
+              ${
+                showCredit
+                  ? `<span class="font-serif shrink-0">Designed with 裁 — SAI</span>`
+                  : `<span class="shrink-0"></span>`
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function loadImageAsync(src) {
+        return new Promise((resolve) => {
+          if (!src) return resolve(null);
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      function wrapLines(ctx, text, maxWidth) {
+        if (!text) return [];
+        const str = String(text);
+        const paragraphs = str.split(/\r?\n/);
+        const lines = [];
+        paragraphs.forEach((para) => {
+          if (!para) return;
+          let current = '';
+          for (const ch of para) {
+            const test = current + ch;
+            if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+              lines.push(current);
+              current = ch;
+            } else {
+              current = test;
+            }
+          }
+          if (current) lines.push(current);
+        });
+        return lines;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      async function renderSheetToCanvas(targetFormat) {
+        const fmt = FORMATS.find((f) => f.id === targetFormat) || getCurrentFormat();
+        const theme = getCurrentTheme();
+        const activeCandidates = state.candidates.slice(0, state.candidateCount);
+        const visibleAxes = state.axes.filter((a) => a.visible);
+        const recommendedCand =
+          activeCandidates.find((c) => c.id === state.recommendedId) || activeCandidates[0];
+
+        const canvas = document.getElementById('exportCanvas');
+        canvas.width = fmt.width;
+        canvas.height = fmt.height;
+        const ctx = canvas.getContext('2d');
+
+        const loadedImages = await Promise.all(
+          activeCandidates.map((c) => (c.imageData ? loadImageAsync(c.imageData) : Promise.resolve(null)))
+        );
+
+        const W = fmt.width;
+        const H = fmt.height;
+        const isVertical = fmt.id === '9:16';
+        const isCompact = fmt.id === 'note' || fmt.id === '16:9';
+
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const padX = Math.round(W * (isVertical ? 0.055 : 0.045));
+        const padY = Math.round(H * (isVertical ? 0.035 : 0.05));
+        const innerW = W - padX * 2;
+
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = Math.max(2, Math.round(W * 0.0015));
+        ctx.strokeRect(padX * 0.65, padY * 0.65, W - padX * 1.3, H - padY * 1.3);
+
+        let cursorY = padY;
+        const labelFontSize = Math.round(isVertical ? 22 : isCompact ? 18 : 20);
+        ctx.font = `600 ${labelFontSize}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = theme.muted;
+        ctx.textBaseline = 'top';
+        ctx.fillText('COMPARISON SHEET', padX, cursorY);
+
+        let badgeRightX = padX + ctx.measureText('COMPARISON SHEET').width + 20;
+        if (state.status) {
+          const pillFontSize = Math.round(isVertical ? 22 : isCompact ? 18 : 20);
+          ctx.font = `600 ${pillFontSize}px "Noto Sans JP", sans-serif`;
+          const pillW = ctx.measureText(state.status).width + 24;
+          const pillH = pillFontSize + 12;
+          ctx.fillStyle = theme.badgeBg;
+          drawRoundedRect(ctx, badgeRightX, cursorY - 3, pillW, pillH, 6);
+          ctx.fill();
+          ctx.fillStyle = theme.badgeText;
+          ctx.fillText(state.status, badgeRightX + 12, cursorY + 3);
+        }
+
+        if (state.dateLabel) {
+          ctx.font = `500 ${labelFontSize}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = theme.muted;
+          const dateW = ctx.measureText(state.dateLabel).width;
+          ctx.fillText(state.dateLabel, padX + innerW - dateW, cursorY);
+        }
+
+        cursorY += labelFontSize + (isVertical ? 18 : 14);
+
+        const titleSize = Math.round(isVertical ? 46 : isCompact ? 38 : 42);
+        ctx.font = `700 ${titleSize}px "Noto Serif JP", serif`;
+        ctx.fillStyle = theme.ink;
+        const titleLines = wrapLines(ctx, state.title || '比較シート', innerW).slice(0, 2);
+        titleLines.forEach((line) => {
+          ctx.fillText(line, padX, cursorY);
+          cursorY += titleSize * 1.22;
+        });
+
+        if (state.subtitle) {
+          const subSize = Math.round(isVertical ? 24 : isCompact ? 19 : 21);
+          ctx.font = `400 ${subSize}px "Noto Sans JP", sans-serif`;
+          ctx.fillStyle = theme.muted;
+          const subLines = wrapLines(ctx, state.subtitle, innerW).slice(0, 1);
+          subLines.forEach((line) => {
+            ctx.fillText(line, padX, cursorY);
+            cursorY += subSize * 1.35;
+          });
+        }
+
+        cursorY += 10;
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, cursorY);
+        ctx.lineTo(padX + innerW, cursorY);
+        ctx.stroke();
+        cursorY += isVertical ? 22 : 16;
+
+        const footerH = Math.round(isVertical ? 42 : 34);
+        const footerY = H - padY - footerH;
+
+        const conclFontSize = Math.round(isVertical ? 23 : isCompact ? 18 : 20);
+        ctx.font = `400 ${conclFontSize}px "Noto Sans JP", sans-serif`;
+        const conclText = `${recommendedCand ? `【推し：${recommendedCand.name}】` : ''}${
+          state.conclusion ? ` ${state.conclusion}` : ''
+        }`.trim();
+        const conclLines = conclText ? wrapLines(ctx, conclText, innerW - 44).slice(0, 3) : [];
+        const conclH =
+          conclLines.length > 0
+            ? Math.max(76, Math.round(conclLines.length * conclFontSize * 1.38 + 28))
+            : 0;
+        const conclY = footerY - conclH - (isVertical ? 20 : 14);
+
+        const bodyAvailableH = Math.max(180, conclY - cursorY - (isVertical ? 18 : 12));
+        const showMatrix = visibleAxes.length > 0 && !isCompact && !isVertical;
+        const matrixH = showMatrix
+          ? Math.min(Math.round(bodyAvailableH * 0.42), (visibleAxes.length + 1) * 44 + 12)
+          : 0;
+        const cardsAreaH = showMatrix ? bodyAvailableH - matrixH - 14 : bodyAvailableH;
+
+        const cols = isVertical
+          ? 1
+          : activeCandidates.length === 2
+          ? 2
+          : activeCandidates.length === 3
+          ? 3
+          : 2;
+        const rows = Math.ceil(activeCandidates.length / cols);
+        const gap = isVertical ? 16 : 18;
+        const cardW = (innerW - gap * (cols - 1)) / cols;
+        const cardH = (cardsAreaH - gap * (rows - 1)) / rows;
+
+        activeCandidates.forEach((cand, idx) => {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const cx = padX + c * (cardW + gap);
+          const cy = cursorY + r * (cardH + gap);
+          const isRec = cand.id === state.recommendedId;
+
+          ctx.fillStyle = theme.surface;
+          drawRoundedRect(ctx, cx, cy, cardW, cardH, 6);
+          ctx.fill();
+
+          ctx.strokeStyle = isRec ? theme.accent : theme.rule;
+          ctx.lineWidth = isRec ? 3.5 : 1.5;
+          drawRoundedRect(ctx, cx, cy, cardW, cardH, 6);
+          ctx.stroke();
+
+          const cp = Math.round(Math.min(24, Math.max(14, cardW * 0.055)));
+          let ty = cy + cp;
+          const innerCardW = cardW - cp * 2;
+          const bottomLimit = cy + cardH - cp;
+
+          const idxFont = Math.round(isVertical ? 20 : 16);
+          ctx.font = `600 ${idxFont}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = theme.muted;
+          ctx.fillText(`0${idx + 1}`, cx + cp, ty);
+
+          if (isRec) {
+            const tagTxt = '推し';
+            ctx.font = `700 ${idxFont}px "Noto Sans JP", sans-serif`;
+            const tw = ctx.measureText(tagTxt).width + 18;
+            const th = idxFont + 10;
+            ctx.fillStyle = theme.accent;
+            drawRoundedRect(ctx, cx + cardW - cp - tw, ty - 3, tw, th, 4);
+            ctx.fill();
+            ctx.fillStyle = theme.accentText;
+            ctx.fillText(tagTxt, cx + cardW - cp - tw + 9, ty + 2);
+          }
+
+          ty += idxFont + 10;
+
+          const nameFont = Math.round(isVertical ? 28 : isCompact ? 22 : 24);
+          ctx.font = `700 ${nameFont}px "Noto Serif JP", serif`;
+          ctx.fillStyle = theme.ink;
+          const nameLines = wrapLines(ctx, cand.name || `候補${idx + 1}`, innerCardW).slice(0, 2);
+          for (const nl of nameLines) {
+            if (ty + nameFont > bottomLimit) break;
+            ctx.fillText(nl, cx + cp, ty);
+            ty += nameFont * 1.24;
+          }
+
+          if (cand.spec && ty + 24 < bottomLimit) {
+            const specFont = Math.round(isVertical ? 21 : isCompact ? 17 : 19);
+            ctx.font = `600 ${specFont}px "Noto Sans JP", sans-serif`;
+            ctx.fillStyle = theme.accent;
+            const specLines = wrapLines(ctx, cand.spec, innerCardW).slice(0, 2);
+            for (const sl of specLines) {
+              if (ty + specFont > bottomLimit) break;
+              ctx.fillText(sl, cx + cp, ty);
+              ty += specFont * 1.28;
+            }
+          }
+
+          const img = loadedImages[idx];
+          if (img && ty + 64 < bottomLimit) {
+            const imgH = Math.min(Math.round(cardH * 0.28), bottomLimit - ty - 36);
+            if (imgH >= 48) {
+              ctx.save();
+              drawRoundedRect(ctx, cx + cp, ty + 4, innerCardW, imgH, 4);
+              ctx.clip();
+
+              const zoom = cand.imageZoom || 1;
+              const px = (cand.imagePosX ?? 50) / 100;
+              const py = (cand.imagePosY ?? 50) / 100;
+
+              const imgRatio = img.width / img.height;
+              const boxRatio = innerCardW / imgH;
+              let drawW = innerCardW * zoom;
+              let drawH = imgH * zoom;
+              if (imgRatio > boxRatio) {
+                drawW = imgH * imgRatio * zoom;
+              } else {
+                drawH = (innerCardW / imgRatio) * zoom;
+              }
+              const drawX = cx + cp + (innerCardW - drawW) * px;
+              const drawY = ty + 4 + (imgH - drawH) * py;
+              ctx.drawImage(img, drawX, drawY, drawW, drawH);
+              ctx.restore();
+
+              ctx.strokeStyle = theme.rule;
+              ctx.lineWidth = 1;
+              drawRoundedRect(ctx, cx + cp, ty + 4, innerCardW, imgH, 4);
+              ctx.stroke();
+
+              ty += imgH + 12;
+            }
+          }
+
+          const bodyFont = Math.round(isVertical ? 20 : isCompact ? 16 : 18);
+          if (cand.pros && ty + bodyFont < bottomLimit) {
+            ctx.font = `500 ${bodyFont}px "Noto Sans JP", sans-serif`;
+            ctx.fillStyle = theme.ink;
+            const prosLines = wrapLines(ctx, `＋ ${cand.pros}`, innerCardW).slice(0, 3);
+            for (const pl of prosLines) {
+              if (ty + bodyFont > bottomLimit) break;
+              ctx.fillText(pl, cx + cp, ty);
+              ty += bodyFont * 1.32;
+            }
+          }
+
+          if (cand.cons && ty + bodyFont < bottomLimit) {
+            ctx.font = `400 ${bodyFont}px "Noto Sans JP", sans-serif`;
+            ctx.fillStyle = theme.muted;
+            const consLines = wrapLines(ctx, `− ${cand.cons}`, innerCardW).slice(0, 3);
+            for (const cl of consLines) {
+              if (ty + bodyFont > bottomLimit) break;
+              ctx.fillText(cl, cx + cp, ty);
+              ty += bodyFont * 1.32;
+            }
+          }
+        });
+
+        if (showMatrix && matrixH > 40) {
+          const mTop = cursorY + cardsAreaH + 14;
+          const axisColW = Math.round(innerW * 0.18);
+          const valColW = (innerW - axisColW) / activeCandidates.length;
+          const rowCount = visibleAxes.length + 1;
+          const rowH = matrixH / rowCount;
+
+          ctx.fillStyle = theme.surface;
+          drawRoundedRect(ctx, padX, mTop, innerW, matrixH, 6);
+          ctx.fill();
+
+          ctx.fillStyle = theme.surfaceAlt;
+          ctx.fillRect(padX + 1, mTop + 1, innerW - 2, rowH - 1);
+
+          ctx.strokeStyle = theme.rule;
+          ctx.lineWidth = 1.5;
+          drawRoundedRect(ctx, padX, mTop, innerW, matrixH, 6);
+          ctx.stroke();
+
+          const mFont = Math.max(14, Math.min(18, Math.round(rowH * 0.42)));
+          ctx.font = `600 ${mFont}px "Noto Sans JP", sans-serif`;
+          ctx.fillStyle = theme.ink;
+          ctx.fillText('比較軸', padX + 14, mTop + (rowH - mFont) / 2);
+
+          activeCandidates.forEach((c, cIdx) => {
+            const xPos = padX + axisColW + cIdx * valColW;
+            ctx.beginPath();
+            ctx.moveTo(xPos, mTop);
+            ctx.lineTo(xPos, mTop + matrixH);
+            ctx.stroke();
+
+            ctx.font = `600 ${mFont}px "Noto Sans JP", sans-serif`;
+            ctx.fillStyle = theme.ink;
+            const hdrTxt = wrapLines(ctx, c.name || `候補${cIdx + 1}`, valColW - 20)[0] || '';
+            ctx.fillText(hdrTxt, xPos + 10, mTop + (rowH - mFont) / 2);
+          });
+
+          visibleAxes.forEach((ax, rIdx) => {
+            const ry = mTop + (rIdx + 1) * rowH;
+            ctx.beginPath();
+            ctx.moveTo(padX, ry);
+            ctx.lineTo(padX + innerW, ry);
+            ctx.stroke();
+
+            ctx.font = `600 ${mFont}px "Noto Sans JP", sans-serif`;
+            ctx.fillStyle = theme.muted;
+            const axLbl = wrapLines(ctx, ax.label, axisColW - 20)[0] || '';
+            ctx.fillText(axLbl, padX + 14, ry + (rowH - mFont) / 2);
+
+            activeCandidates.forEach((c, cIdx) => {
+              const xPos = padX + axisColW + cIdx * valColW;
+              const cellVal = (c.axisValues && c.axisValues[ax.id]) || '—';
+              ctx.font = `400 ${mFont}px "Noto Sans JP", sans-serif`;
+              ctx.fillStyle = theme.ink;
+              const vLine = wrapLines(ctx, cellVal, valColW - 20)[0] || '—';
+              ctx.fillText(vLine, xPos + 10, ry + (rowH - mFont) / 2);
+            });
+          });
+        }
+
+        if (conclH > 0) {
+          ctx.fillStyle = theme.surface;
+          drawRoundedRect(ctx, padX, conclY, innerW, conclH, 6);
+          ctx.fill();
+
+          ctx.strokeStyle = theme.rule;
+          ctx.lineWidth = 1.5;
+          drawRoundedRect(ctx, padX, conclY, innerW, conclH, 6);
+          ctx.stroke();
+
+          ctx.fillStyle = theme.accent;
+          ctx.fillRect(padX, conclY, 8, conclH);
+
+          ctx.font = `500 ${conclFontSize}px "Noto Sans JP", sans-serif`;
+          ctx.fillStyle = theme.ink;
+          let ly = conclY + (conclH - conclLines.length * conclFontSize * 1.35) / 2;
+          conclLines.forEach((line) => {
+            ctx.fillText(line, padX + 22, ly);
+            ly += conclFontSize * 1.35;
+          });
+        }
+
+        ctx.strokeStyle = theme.rule;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, footerY - 8);
+        ctx.lineTo(padX + innerW, footerY - 8);
+        ctx.stroke();
+
+        const footFont = Math.round(isVertical ? 20 : 16);
+        ctx.font = `400 ${footFont}px "Noto Sans JP", sans-serif`;
+        ctx.fillStyle = theme.muted;
+
+        const showCredit = !(state.hideCredit && isProUnlocked);
+        const creditText = showCredit ? 'Designed with 裁 — SAI' : '';
+        ctx.font = `500 ${footFont}px "Noto Serif JP", serif`;
+        const creditW = creditText ? ctx.measureText(creditText).width : 0;
+
+        ctx.font = `400 ${footFont}px "Noto Sans JP", sans-serif`;
+        const condMaxW = Math.max(120, innerW - creditW - (creditText ? 24 : 0));
+        const condText = wrapLines(ctx, state.condition || '', condMaxW)[0] || '';
+        ctx.fillText(condText, padX, footerY + 2);
+
+        if (creditText) {
+          ctx.font = `500 ${footFont}px "Noto Serif JP", serif`;
+          ctx.fillStyle = theme.muted;
+          ctx.fillText(creditText, padX + innerW - creditW, footerY + 2);
+        }
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function triggerDownloadDataUrl(dataUrl, filename) {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      async function exportSinglePng(formatId = state.format) {
+        const fmt = FORMATS.find((f) => f.id === formatId) || getCurrentFormat();
+        if (!fmt.free && !isProUnlocked) {
+          requirePro(`フォーマット「${fmt.label}」の書き出し`);
+          return;
+        }
+        try {
+          showToast(`PNGを生成中（${fmt.shortLabel}）...`);
+          const dataUrl = await renderSheetToCanvas(fmt.id);
+          const safeSlug = (state.title || 'sai-sheet')
+            .replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_')
+            .slice(0, 28);
+          triggerDownloadDataUrl(dataUrl, `${safeSlug}_${fmt.id.replace(':', 'x')}.png`);
+          showToast(`書き出し完了：${fmt.label}`);
+        } catch (err) {
+          showToast('PNG書き出し中にエラーが発生しました', 'error');
+        }
+      }
+
+      async function exportAllFourFormats() {
+        if (!requirePro('全4比率一括PNG書き出し')) return;
+        const safeSlug = (state.title || 'sai-sheet')
+          .replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_')
+          .slice(0, 28);
+
+        for (let i = 0; i < FORMATS.length; i++) {
+          const f = FORMATS[i];
+          showToast(`一括書き出し中（${i + 1}/4：${f.shortLabel}）...`);
+          const dataUrl = await renderSheetToCanvas(f.id);
+          triggerDownloadDataUrl(dataUrl, `${safeSlug}_${f.id.replace(':', 'x')}.png`);
+          await new Promise((r) => setTimeout(r, 260));
+        }
+        showToast('全4比率のPNG書き出しが完了しました');
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.getAttribute('data-tab');
+            renderTabsUI();
+          });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pKey = btn.getAttribute('data-preset');
+            const next = createDefaultState(pKey);
+            next.format = state.format;
+            next.theme = state.theme;
+            next.candidateCount = state.candidateCount;
+            next.hideCredit = state.hideCredit;
+            state = normalizeState(next);
+            persistState();
+            renderAllUI();
+            showToast(`プリセット「${btn.querySelector('div').textContent}」を反映しました`);
+          });
+        });
+
+        document.getElementById('btnResetSample').addEventListener('click', () => {
+          if (!confirm('現在の入力内容をリセットして、プリセットの初期値に戻しますか？')) return;
+          const keepFmt = state.format;
+          const keepThm = state.theme;
+          const keepCnt = state.candidateCount;
+          const keepHide = state.hideCredit;
+          state = normalizeState({
+            ...createDefaultState(state.preset),
+            format: keepFmt,
+            theme: keepThm,
+            candidateCount: keepCnt,
+            hideCredit: keepHide,
+          });
+          persistState();
+          renderAllUI();
+          showToast('現在のプリセット初期値に戻しました');
+        });
+
+        document.getElementById('inputTitle').addEventListener('input', (e) => {
+          state.title = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.getElementById('inputSubtitle').addEventListener('input', (e) => {
+          state.subtitle = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.getElementById('inputStatus').addEventListener('input', (e) => {
+          state.status = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.querySelectorAll('.status-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            state.status = chip.getAttribute('data-status-pill') || '';
+            persistState();
+            renderBasicTabUI();
+            renderLivePreview();
+          });
+        });
+
+        document.querySelectorAll('.count-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const num = Number(btn.getAttribute('data-count'));
+            if (num === 4 && !isProUnlocked) {
+              requirePro('候補数4件の表示');
+              return;
+            }
+            state.candidateCount = num;
+            const visibleIds = state.candidates.slice(0, num).map((c) => c.id);
+            if (!visibleIds.includes(state.recommendedId)) {
+              state.recommendedId = visibleIds[0];
+            }
+            persistState();
+            renderBasicTabUI();
+            renderAxesTabUI();
+            renderLivePreview();
+          });
+        });
+
+        document.getElementById('selectRecommended').addEventListener('change', (e) => {
+          state.recommendedId = e.target.value;
+          persistState();
+          renderBasicTabUI();
+          renderLivePreview();
+        });
+
+        document.getElementById('inputConclusion').addEventListener('input', (e) => {
+          state.conclusion = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        const candList = document.getElementById('candidatesEditorList');
+        candList.addEventListener('input', (e) => {
+          const target = e.target;
+          if (target.classList.contains('cand-input')) {
+            const cId = target.dataset.candId;
+            const field = target.dataset.candField;
+            const cand = state.candidates.find((c) => c.id === cId);
+            if (!cand) return;
+            cand[field] = target.value;
+            if (field === 'spec' && cand.axisValues && 'ax_price' in cand.axisValues) {
+              cand.axisValues.ax_price = target.value;
+            }
+            if (field === 'cons' && cand.axisValues && 'ax_caution' in cand.axisValues) {
+              cand.axisValues.ax_caution = target.value;
+            }
+            persistState();
+            renderLivePreview();
+          } else if (target.dataset.candZoomId) {
+            const cand = state.candidates.find((c) => c.id === target.dataset.candZoomId);
+            if (cand) {
+              cand.imageZoom = Number(target.value);
+              persistState();
+              renderLivePreview();
+            }
+          } else if (target.dataset.candPosxId) {
+            const cand = state.candidates.find((c) => c.id === target.dataset.candPosxId);
+            if (cand) {
+              cand.imagePosX = Number(target.value);
+              persistState();
+              renderLivePreview();
+            }
+          } else if (target.dataset.candPosyId) {
+            const cand = state.candidates.find((c) => c.id === target.dataset.candPosyId);
+            if (cand) {
+              cand.imagePosY = Number(target.value);
+              persistState();
+              renderLivePreview();
+            }
+          }
+        });
+
+        candList.addEventListener('change', (e) => {
+          const target = e.target;
+          if (target.classList.contains('cand-img-input')) {
+            const cId = target.dataset.candImgId;
+            const file = target.files && target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const cand = state.candidates.find((c) => c.id === cId);
+              if (cand) {
+                cand.imageData = String(reader.result || '');
+                cand.imageZoom = 1;
+                cand.imagePosX = 50;
+                cand.imagePosY = 50;
+                persistState();
+                renderBasicTabUI();
+                renderLivePreview();
+                showToast('参考画像を反映しました');
+              }
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+
+        candList.addEventListener('click', (e) => {
+          const setRecBtn = e.target.closest('[data-set-rec]');
+          if (setRecBtn) {
+            state.recommendedId = setRecBtn.getAttribute('data-set-rec');
+            persistState();
+            renderBasicTabUI();
+            renderLivePreview();
+            return;
+          }
+
+          const clearImgBtn = e.target.closest('[data-clear-img]');
+          if (clearImgBtn) {
+            const cId = clearImgBtn.getAttribute('data-clear-img');
+            const cand = state.candidates.find((c) => c.id === cId);
+            if (cand) {
+              cand.imageData = '';
+              persistState();
+              renderBasicTabUI();
+              renderLivePreview();
+            }
+          }
+        });
+
+        document.getElementById('btnAddAxis').addEventListener('click', () => {
+          if (!requirePro('カスタム比較軸の追加')) return;
+          const input = document.getElementById('inputNewAxis');
+          const label = input.value.trim();
+          if (!label) {
+            showToast('比較軸の名前を入力してください', 'warn');
+            return;
+          }
+          const newId = `ax_${Date.now()}`;
+          state.axes.push({ id: newId, label, visible: true });
+          state.candidates.forEach((c) => {
+            c.axisValues = c.axisValues || {};
+            c.axisValues[newId] = '';
+          });
+          input.value = '';
+          persistState();
+          renderAxesTabUI();
+          renderLivePreview();
+          showToast(`比較軸「${label}」を追加しました`);
+        });
+
+        const axesContainer = document.getElementById('axesListContainer');
+        axesContainer.addEventListener('change', (e) => {
+          const toggleEl = e.target.closest('[data-toggle-axis]');
+          if (toggleEl) {
+            const axId = toggleEl.getAttribute('data-toggle-axis');
+            const ax = state.axes.find((a) => a.id === axId);
+            if (ax) {
+              ax.visible = toggleEl.checked;
+              persistState();
+              renderAxesTabUI();
+              renderLivePreview();
+            }
+          }
+        });
+
+        axesContainer.addEventListener('input', (e) => {
+          const el = e.target;
+          if (el.classList.contains('axis-cell-input')) {
+            const axId = el.dataset.axisId;
+            const candId = el.dataset.axisCandId;
+            const cand = state.candidates.find((c) => c.id === candId);
+            if (cand) {
+              cand.axisValues = cand.axisValues || {};
+              cand.axisValues[axId] = el.value;
+              persistState();
+              renderLivePreview();
+            }
+          }
+        });
+
+        axesContainer.addEventListener('click', (e) => {
+          const moveBtn = e.target.closest('[data-move-axis]');
+          if (moveBtn) {
+            if (!requirePro('比較軸の並び替え')) return;
+            const axId = moveBtn.getAttribute('data-move-axis');
+            const dir = Number(moveBtn.getAttribute('data-dir'));
+            const idx = state.axes.findIndex((a) => a.id === axId);
+            const targetIdx = idx + dir;
+            if (idx >= 0 && targetIdx >= 0 && targetIdx < state.axes.length) {
+              const temp = state.axes[idx];
+              state.axes[idx] = state.axes[targetIdx];
+              state.axes[targetIdx] = temp;
+              persistState();
+              renderAxesTabUI();
+              renderLivePreview();
+            }
+            return;
+          }
+
+          const remBtn = e.target.closest('[data-remove-axis]');
+          if (remBtn) {
+            if (!requirePro('比較軸の削除')) return;
+            if (state.axes.length <= 1) return;
+            const axId = remBtn.getAttribute('data-remove-axis');
+            state.axes = state.axes.filter((a) => a.id !== axId);
+            persistState();
+            renderAxesTabUI();
+            renderLivePreview();
+          }
+        });
+
+        document.getElementById('btnFillSampleMemo').addEventListener('click', () => {
+          document.getElementById('quickMemoInput').value = [
+            'A案：ミニマル構成 | 月額 1,500円 | 納期2日 | メリット: 迷わず使える・低コスト | 注意点: 細かい装飾は非対応',
+            'B案：バランス構成 | 月額 2,980円 | 納期4日 | メリット: 一括出力対応・見栄え良好 | 注意点: 少し高め',
+            'C案：フルカスタム | 月額 5,400円 | 納期7日 | メリット: 自由度が高い | 注意点: 設定項目が多い',
+          ].join('\n');
+        });
+
+        document.getElementById('btnApplyMemo').addEventListener('click', () => {
+          const raw = document.getElementById('quickMemoInput').value;
+          const parsed = parseQuickMemo(raw);
+          if (parsed.length === 0) {
+            showToast('流し込むメモを1行以上入力してください', 'warn');
+            return;
+          }
+          const maxAllowed = isProUnlocked ? 4 : Math.min(3, state.candidateCount);
+          const countToUse = Math.max(2, Math.min(parsed.length, maxAllowed));
+
+          parsed.forEach((pCand, i) => {
+            state.candidates[i] = pCand;
+          });
+          state.candidateCount = countToUse;
+          if (!state.candidates.slice(0, countToUse).some((c) => c.id === state.recommendedId)) {
+            state.recommendedId = state.candidates[0].id;
+          }
+          persistState();
+          renderBasicTabUI();
+          renderAxesTabUI();
+          renderLivePreview();
+          showToast(`${countToUse}件の候補を流し込みました`);
+        });
+
+        function handleFormatSelect(fmtId) {
+          const fmtObj = FORMATS.find((f) => f.id === fmtId);
+          if (!fmtObj) return;
+          if (!fmtObj.free && !isProUnlocked) {
+            requirePro(`フォーマット「${fmtObj.label}」`);
+            return;
+          }
+          state.format = fmtObj.id;
+          persistState();
+          renderFormatTabUI();
+          renderLivePreview();
+        }
+
+        document.getElementById('formatButtonsGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-select-format]');
+          if (btn) handleFormatSelect(btn.getAttribute('data-select-format'));
+        });
+
+        document.querySelectorAll('.quick-fmt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            handleFormatSelect(btn.getAttribute('data-quick-format'));
+          });
+        });
+
+        document.getElementById('themeButtonsGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-select-theme]');
+          if (!btn) return;
+          const thmId = btn.getAttribute('data-select-theme');
+          const thmObj = THEMES.find((t) => t.id === thmId);
+          if (!thmObj) return;
+          if (!thmObj.free && !isProUnlocked) {
+            requirePro(`装丁テーマ「${thmObj.name}」`);
+            return;
+          }
+          state.theme = thmObj.id;
+          persistState();
+          renderFormatTabUI();
+          renderLivePreview();
+        });
+
+        document.getElementById('inputCondition').addEventListener('input', (e) => {
+          state.condition = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.getElementById('inputDateLabel').addEventListener('input', (e) => {
+          state.dateLabel = e.target.value;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.getElementById('toggleHideCredit').addEventListener('change', (e) => {
+          if (!isProUnlocked) {
+            e.target.checked = false;
+            requirePro('フッタークレジットの非表示');
+            return;
+          }
+          state.hideCredit = e.target.checked;
+          persistState();
+          renderLivePreview();
+        });
+
+        document.getElementById('btnSaveJson').addEventListener('click', () => {
+          if (!requirePro('プロジェクトJSONの保存')) return;
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const safeSlug = (state.title || 'sai-project')
+            .replace(/[^\w\u3040-\u30ff\u4e00-\u9faf-]+/g, '_')
+            .slice(0, 28);
+          triggerDownloadDataUrl(url, `${safeSlug}.json`);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('JSONデータを保存しました');
+        });
+
+        document.getElementById('inputLoadJson').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!requirePro('プロジェクトJSONの読み込み')) return;
+
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              state = normalizeState(parsed);
+              persistState();
+              renderAllUI();
+              showToast('JSONデータを読み込みました');
+            } catch (err) {
+              showToast('JSONファイルの形式を読み取れませんでした', 'error');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnExportPng').addEventListener('click', () => {
+          exportSinglePng(state.format);
+        });
+
+        document.getElementById('btnExportBatch').addEventListener('click', () => {
+          exportAllFourFormats();
+        });
+
+        document.getElementById('btnOpenProModal').addEventListener('click', () => openProModal());
+        document.getElementById('btnCloseProModal').addEventListener('click', closeProModal);
+        document.getElementById('btnCancelPro').addEventListener('click', closeProModal);
+
+        document.getElementById('proModal').addEventListener('click', (e) => {
+          if (e.target.id === 'proModal') closeProModal();
+        });
+
+        document.getElementById('proUnlockForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = document.getElementById('inputProCode').value.trim().toUpperCase();
+          const feedback = document.getElementById('proModalFeedback');
+          if (VALID_PASSCODES.includes(code)) {
+            isProUnlocked = true;
+            saveProStatus(true);
+            state = normalizeState(state);
+            persistState();
+            renderAllUI();
+            feedback.textContent = 'パスコードを確認しました。PRO版が有効になりました。';
+            feedback.className = 'text-xs mt-1.5 min-h-[1.1rem] text-[#1f513b] font-semibold';
+            showToast('PRO版を解除しました');
+            setTimeout(closeProModal, 550);
+          } else {
+            feedback.textContent = 'パスコードが一致しません。前後の空白をご確認ください。';
+            feedback.className = 'text-xs mt-1.5 min-h-[1.1rem] text-[#8a1f1f] font-medium';
+          }
+        });
+
+        document.getElementById('btnLockPro').addEventListener('click', () => {
+          isProUnlocked = false;
+          saveProStatus(false);
+          state = normalizeState(state);
+          persistState();
+          renderAllUI();
+          closeProModal();
+          showToast('無料モードに戻しました');
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      bindEvents();
+      renderAllUI();
+    })();
+  </script>
+</body>
+</html>
